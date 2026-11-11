@@ -34,6 +34,15 @@ npm run dev
 
 Your application will be available at `http://localhost:5173`.
 
+## Grass pages
+
+The Grass landing page is at `/grass`, with the privacy policy at
+`/grass/policies/privacy`, the terms and community rules at
+`/grass/policies/terms`, and account deletion information at
+`/grass/delete-my-account`. The policy source documents are in
+`app/content/grass/`. The deletion page currently directs users to the app
+or the privacy email; it does not submit requests to a backend.
+
 ## Building for Production
 
 Create a production build:

@@ -5,6 +5,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 
 import type { Route } from "./+types/root";
@@ -63,6 +64,9 @@ export const meta: Route.MetaFunction = () => {
 };
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  const isGrass = pathname === "/grass" || pathname.startsWith("/grass/");
+
   return (
     <html lang="en">
       <head>
@@ -80,7 +84,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
         <ScrollRestoration />
         <Scripts />
-        <Footer />
+        {!isGrass && <Footer />}
       </body>
     </html>
   );
